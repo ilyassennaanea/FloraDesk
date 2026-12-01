@@ -29,3 +29,13 @@ export function renderPlants(plants) {
 </div>`
   }
 }
+export function getCategories(data) {
+  const categories = [];
+  data.forEach((plant) => {
+    if (!categories.includes(plant.category)) {
+      categories.push(plant.category);
+    }
+  });
+  return categories;
+
+}
