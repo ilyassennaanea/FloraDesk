@@ -39,3 +39,11 @@ export function getCategories(data) {
   return categories;
 
 }
+export function renderCtegory(category) {
+  category.forEach(e => {
+    SelectCategory.innerHTML += `<option  value="${e}">${e}</option>`
+    popUpSelect.innerHTML += `<option  value="${e}">${e}</option>`
+  });
+}
+
+
