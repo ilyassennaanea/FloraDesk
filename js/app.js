@@ -47,3 +47,32 @@ export function renderCtegory(category) {
 }
 
 
+export function setupFilter(data) {
+  //---------filter by category---------------------
+  SelectCategory.addEventListener('click', (e) => {
+    plantsContainer.innerHTML = ""
+    console.log(e.target.value)
+    if (e.target.value == 'all') {
+      console.log(e.target.value == 'all')
+      renderPlants(data)
+      return
+    }
+    const plantsFiltred = data.filter((plant) => e.target.value == plant.category)
+    renderPlants(plantsFiltred)
+  })
+  //------------search by name ------------------------
+  SearchInput.addEventListener('input', (e) => {
+    valueSearched = e.target.value.toLowerCase()
+    // console.log(valueSearched)
+    filter(data)
+  })
+  function filter(data) {
+    const feltred = data.filter((plant) => plant.name.toLowerCase().includes(valueSearched))
+    plantsContainer.innerHTML = ''
+    renderPlants(feltred)
+  }
+}
+
+
+//--------statistique---------------------
+
