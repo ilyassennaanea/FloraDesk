@@ -220,3 +220,23 @@ export function sauvegarderModification(data) {
 
 }
 //----Delet plant------
+export function supprimer(data) {
+  plantsContainer.addEventListener('click', (e) => {
+    e.preventDefault()
+    let button = e.target.closest('button')
+    if (button.dataset.action === 'delete') {
+      if (confirm("are u sure!")) {
+        const finded = data.find(item => item.id === button.dataset.id)
+        const index = data.findIndex((element) => element === finded)
+        console.log(index)
+        data.splice(index, 1)
+        renderPlants(data)
+        localStorage.setItem('data', JSON.stringify(data))
+      }
+    }
+  })
+}
+
+
+
+//--------------afficher meteo------------
