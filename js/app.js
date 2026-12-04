@@ -76,3 +76,30 @@ export function setupFilter(data) {
 
 //--------statistique---------------------
 
+export function showStatistics(data) {
+  //---1----
+
+  const totalStock = data.reduce((total, plant) => total + plant.quantity, 0);
+  //console.log(data)
+  document.querySelector('.stock').innerHTML += `<span class="text-[20px] text-green-600 ">${totalStock}</span><span class='text-[20px]'>Unit</span>`
+  //---2----
+  document.querySelector('.reference').innerHTML += `<span class=" text-[20px] text-green-600 ">${data.length}</span><span class='text-[20px]'>Références</span>`
+  //---3----
+  const valueStockTotal = data.reduce((total, plant) => {
+    return total + plant.quantity * plant.price
+  }, 0)
+  document.querySelector('.stockValue').innerHTML += `<span class=" text-[20px] text-green-600 ">${valueStockTotal} </span><span class='text-[20px]'>DH</span>`
+  console.log(valueStockTotal)
+}
+
+//-------add plant popUp-----------
+document.querySelector('.buttonAdd').addEventListener('click', (e) => {
+  e.preventDefault()
+  document.querySelector('.popUp').classList.remove('hidden')
+})
+document.querySelector('.closePopUP').addEventListener('click', (e) => {
+  e.preventDefault()
+  document.querySelector('.addplant').textContent = '+Ajouter'
+  document.querySelector('.popUp').classList.add('hidden')
+})
+//----addPlant---
