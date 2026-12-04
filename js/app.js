@@ -158,3 +158,26 @@ export function ajouterPlant(data) {
 
 }
 let plantIdToEdit = null;
+export function modifierPlant(data) {
+  plantsContainer.addEventListener("click", (e) => {
+    const button = e.target.closest('button[data-action="modifier"]');
+    console.log(button)
+
+    if (!button) return;
+    document.querySelector('.addplant').textContent = "Modifier"
+    const plant = data.find(item => item.id === button.dataset.id);
+
+    if (!plant) {
+      alert("Plante introuvable.");
+      return;
+    }
+
+    document.querySelector(".className").value = plant.name;
+    document.querySelector(".classCategory").value = plant.category;
+    document.querySelector(".classPrice").value = plant.price;
+    document.querySelector(".classStock").value = plant.quantity;
+    document.querySelector(".classImage").value = plant.image;
+    plantIdToEdit = plant.id
+    document.querySelector(".popUp").classList.remove("hidden");
+  });
+}
