@@ -251,3 +251,12 @@ export async function afficherMeteo(city) {
 
 }
 //-----search city-----
+export function findCity() {
+  document.querySelector('.MeteoButton').addEventListener('click', () => {
+    const Citysearched = document.querySelector('.city').value
+    console.log(Citysearched)
+    afficherMeteo(Citysearched)
+  })
+}
+
+
