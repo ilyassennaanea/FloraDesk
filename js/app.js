@@ -103,3 +103,58 @@ document.querySelector('.closePopUP').addEventListener('click', (e) => {
   document.querySelector('.popUp').classList.add('hidden')
 })
 //----addPlant---
+export function ajouterPlant(data) {
+  document.querySelector('.addplant').addEventListener('click', (e) => {
+
+    e.preventDefault()
+    if (document.querySelector('.addplant').textContent == "+Ajouter") {
+
+      const name = document.querySelector(".className").value.trim();
+      const category = document.querySelector(".classCategory").value;
+      const priceInput = Number(document.querySelector(".classPrice").value);
+      const stockInput = Number(document.querySelector(".classStock").value);
+      const image = document.querySelector(".classImage").value.trim();
+      if (category === "null" || category === "") {
+        console.log('hi')
+        alert("Choisis une catégorie.", category);
+        return ;
+      } else if (name === "" || priceInput === "" ||
+        stockInput === "" || image === "") {
+        alert("Remplis tous les champs.");
+        return ;
+      } else if (isNaN(Number(priceInput)) || Number(priceInput) < 0) {
+        alert("Vérifie le prix.");
+        return ;
+      } else if (isNaN(Number(stockInput)) ||
+        Number(stockInput) < 0 ||
+        !Number.isInteger(Number(stockInput))) {
+        alert("Vérifie le stock.");
+        return ;
+      } else {
+        const nouvellePlante = {
+          id: crypto.randomUUID(),
+          name: name,
+          category: category,
+          price: Number(priceInput),
+          quantity: Number(stockInput),
+          image: image
+        };
+
+        data.push(nouvellePlante);
+        localStorage.setItem("data", JSON.stringify(data));
+        renderPlants(data);
+
+        document.querySelector('.popUp').reset();
+        document.querySelector('.popUp').classList.add("hidden");
+        return ;
+      }
+
+    } else {
+      sauvegarderModification(data)
+    }
+
+
+  })
+
+}
+let plantIdToEdit = null;
