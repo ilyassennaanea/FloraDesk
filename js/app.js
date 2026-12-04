@@ -240,3 +240,14 @@ export function supprimer(data) {
 
 
 //--------------afficher meteo------------
+export async function afficherMeteo(city) {
+  const weather = await requestCityWeather(city)
+  document.querySelector('.meteoVille').append(' ',city)
+
+  document.querySelector('.meteo').innerHTML = `<p class="text-[23px]">  La temperature:  ${weather.temperature_2m} c°</p>
+<p>  humidité:   ${weather.relative_humidity_2m} %</p>
+<p>  vent:   ${weather.wind_speed_10m} Km/h</p>
+<p>  Precipitation:   ${weather.precipitation} mm</p>`
+
+}
+//-----search city-----
