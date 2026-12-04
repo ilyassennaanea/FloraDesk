@@ -181,3 +181,42 @@ export function modifierPlant(data) {
     document.querySelector(".popUp").classList.remove("hidden");
   });
 }
+export function sauvegarderModification(data) {
+  const name = document.querySelector(".className").value.trim();
+  const category = document.querySelector(".classCategory").value;
+  const price = document.querySelector(".classPrice").value;
+  const stock = document.querySelector(".classStock").value;
+  const image = document.querySelector(".classImage").value.trim();
+
+  if (category === "null" || category === "") {
+    alert("Choisis une catégorie.");
+    return;
+  } else if (name === "" || price === "" || stock === "" || image === "") {
+    alert("Remplis tous les champs.");
+    return;
+  }
+   
+    const index = data.findIndex(item => item.id === plantIdToEdit);
+
+    if (index === -1) {
+      alert("Plante introuvable.");
+      return;
+    }
+
+    data[index].name = name;
+    data[index].category = category;
+    data[index].price = Number(price);
+    data[index].quantity = Number(stock);
+    data[index].image = image;
+  
+
+  localStorage.setItem("data", JSON.stringify(data));
+  renderPlants(data);
+
+  document.querySelector(".popUp").classList.add("hidden");
+  document.querySelector(".popUp").reset();
+  plantIdToEdit = null;
+  document.querySelector('.addplant').textContent = "+Ajouter"
+
+}
+//----Delet plant------
