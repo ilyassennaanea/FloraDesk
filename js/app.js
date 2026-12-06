@@ -8,6 +8,8 @@ let valueSearched = ''
 
 export let button = ""
 plantsContainer.addEventListener('click', (e) => {
+  console.log(e.target)
+    console.log(e.currentTarget)
   button = e.target.closest("button[data-id]");
 })
 console.log(button)
@@ -90,7 +92,7 @@ export function showStatistics(data) {
   }, 0)
   document.querySelector('.stockValue').innerHTML += `<span class=" text-[20px] text-green-600 ">${valueStockTotal} </span><span class='text-[20px]'>DH</span>`
   console.log(valueStockTotal)
-}
+} 
 
 //-------add plant popUp-----------
 document.querySelector('.buttonAdd').addEventListener('click', (e) => {
@@ -242,7 +244,7 @@ export function supprimer(data) {
 //--------------afficher meteo------------
 export async function afficherMeteo(city) {
   const weather = await requestCityWeather(city)
-  document.querySelector('.meteoVille').append(' ',city)
+  document.querySelector('.meteoVille').textContent=`${city}`
 
   document.querySelector('.meteo').innerHTML = `<p class="text-[23px]">  La temperature:  ${weather.temperature_2m} c°</p>
 <p>  humidité:   ${weather.relative_humidity_2m} %</p>

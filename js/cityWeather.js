@@ -12,6 +12,13 @@ export async function requestCityWeatherFromPosition(latitude, longitude) {
 
     } catch (error) {
         console.log(error);
+    }finally{
+        setTimeout(()=>{
+
+        const loading = document.getElementById('loading')
+        loading.classList.add('hidden')
+                    console.log('hi')
+    },300)
     }
 
 }
