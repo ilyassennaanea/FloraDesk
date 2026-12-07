@@ -1,7 +1,6 @@
 import { api } from "./API.js";
 import { renderPlants,getCategories,renderCtegory,showStatistics,setupFilter,supprimer,ajouterPlant,modifierPlant,afficherMeteo,findCity} from "./app.js";
 import{requestCityWeather} from"./API.js"
-import { button } from "./app.js";
 let data = JSON.parse(localStorage.getItem('data'));
 if(!data)
 {

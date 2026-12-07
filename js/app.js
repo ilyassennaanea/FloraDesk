@@ -4,20 +4,21 @@ const plantsContainer = document.querySelector('.container')
 const SelectCategory = document.querySelector('#cate')
 const popUpSelect = document.querySelector('.classCategory')
 const SearchInput = document.querySelector('.search')
+let valid = true
+
+const regexName = /^[a-zA-Z]{3,10}$/
+const regexPrice = /^\d+(\.\d{1,2})?$/
+const regexStock = /^\d{5}$/;
+const regexImage = /^https?:\/\/.+\.(jpg|jpeg|png|gif|webp)$/i;
 let valueSearched = ''
 
-export let button = ""
-plantsContainer.addEventListener('click', (e) => {
-  console.log(e.target)
-    console.log(e.currentTarget)
-  button = e.target.closest("button[data-id]");
-})
-console.log(button)
+
 export function renderPlants(plants) {
   plantsContainer.textContent = ""
   for (const plant of plants) {
-    plantsContainer.innerHTML += `<div class="rounded-lg bg-white p-4 shadow">
-  <img src="${plant.image}"  class="mb-3 h-32 w-full rounded object-cover">
+    plantsContainer.innerHTML += `<div class="rounded-lg bg-white p-4 shadow relative">
+    <span class="${plant.quantity <= 5?"": "hidden"}  text-red-700 absolute  bg-white rounded-md text-[8px] m-2 p-1 font-bold">stock ctritique</span>
+  <img src="${plant.image}"  class="mb-3 h-32 w-full rounded  object-cover">
 
   <h3 class="font-bold text-green-800">${plant.name}</h3>
   <p class="text-sm text-gray-600">Stock : ${plant.quantity}</p>
@@ -53,9 +54,7 @@ export function setupFilter(data) {
   //---------filter by category---------------------
   SelectCategory.addEventListener('click', (e) => {
     plantsContainer.innerHTML = ""
-    console.log(e.target.value)
     if (e.target.value == 'all') {
-      console.log(e.target.value == 'all')
       renderPlants(data)
       return
     }
@@ -83,16 +82,19 @@ export function showStatistics(data) {
 
   const totalStock = data.reduce((total, plant) => total + plant.quantity, 0);
   //console.log(data)
-  document.querySelector('.stock').innerHTML += `<span class="text-[20px] text-green-600 ">${totalStock}</span><span class='text-[20px]'>Unit</span>`
+  document.querySelector('.stock').innerHTML += `<span class="text-[20px] text-green-600 font-bold">${totalStock}</span><span class='text-[15px]'>Unit</span>`
   //---2----
-  document.querySelector('.reference').innerHTML += `<span class=" text-[20px] text-green-600 ">${data.length}</span><span class='text-[20px]'>Références</span>`
+  document.querySelector('.reference').innerHTML += `<span class=" text-[20px] text-green-600 font-bold">${data.length}</span>`
   //---3----
   const valueStockTotal = data.reduce((total, plant) => {
     return total + plant.quantity * plant.price
   }, 0)
-  document.querySelector('.stockValue').innerHTML += `<span class=" text-[20px] text-green-600 ">${valueStockTotal} </span><span class='text-[20px]'>DH</span>`
-  console.log(valueStockTotal)
-} 
+  document.querySelector('.stockValue').innerHTML += `<span class=" text-[20px] text-green-600 font-bold">${valueStockTotal} </span><span class='text-[15px]'> DH</span>`
+  //--------stock critique--------
+const stockCritique = data.filter(element => element.quantity<=5)
+  document.querySelector('.stockCritique').innerHTML += `<span class=" text-[20px] text-green-600 font-bold">${stockCritique.length} </span>`
+
+}
 
 //-------add plant popUp-----------
 document.querySelector('.buttonAdd').addEventListener('click', (e) => {
@@ -116,23 +118,25 @@ export function ajouterPlant(data) {
       const priceInput = Number(document.querySelector(".classPrice").value);
       const stockInput = Number(document.querySelector(".classStock").value);
       const image = document.querySelector(".classImage").value.trim();
-      if (category === "null" || category === "") {
-        console.log('hi')
-        alert("Choisis une catégorie.", category);
-        return ;
-      } else if (name === "" || priceInput === "" ||
-        stockInput === "" || image === "") {
-        alert("Remplis tous les champs.");
-        return ;
-      } else if (isNaN(Number(priceInput)) || Number(priceInput) < 0) {
-        alert("Vérifie le prix.");
-        return ;
-      } else if (isNaN(Number(stockInput)) ||
-        Number(stockInput) < 0 ||
-        !Number.isInteger(Number(stockInput))) {
-        alert("Vérifie le stock.");
-        return ;
-      } else {
+
+      if (!regexName.test(name)) {
+        document.querySelector('.regexNameError').textContent = 'invalide name';
+        valid = false
+      }
+      if (!regexPrice.test(priceInput)) {
+        document.querySelector('.regexPrixError').textContent = 'invalide prix';
+        valid = false
+
+      }
+      if (!regexStock.test(stockInput)) {
+        document.querySelector('.regexQuantiteError').textContent = 'invalide quantité';
+        valid = false
+      }
+      if (!regexImage.test(image)) {
+        document.querySelector('.regexImageError').textContent = 'invalide image';
+        valid = false
+      }
+      if (valid == true) {
         const nouvellePlante = {
           id: crypto.randomUUID(),
           name: name,
@@ -148,7 +152,7 @@ export function ajouterPlant(data) {
 
         document.querySelector('.popUp').reset();
         document.querySelector('.popUp').classList.add("hidden");
-        return ;
+        return;
       }
 
     } else {
@@ -157,9 +161,10 @@ export function ajouterPlant(data) {
 
 
   })
-
 }
+
 let plantIdToEdit = null;
+
 export function modifierPlant(data) {
   plantsContainer.addEventListener("click", (e) => {
     const button = e.target.closest('button[data-action="modifier"]');
@@ -197,20 +202,20 @@ export function sauvegarderModification(data) {
     alert("Remplis tous les champs.");
     return;
   }
-   
-    const index = data.findIndex(item => item.id === plantIdToEdit);
 
-    if (index === -1) {
-      alert("Plante introuvable.");
-      return;
-    }
+  const index = data.findIndex(item => item.id === plantIdToEdit);
 
-    data[index].name = name;
-    data[index].category = category;
-    data[index].price = Number(price);
-    data[index].quantity = Number(stock);
-    data[index].image = image;
-  
+  if (index === -1) {
+    alert("Plante introuvable.");
+    return;
+  }
+
+  data[index].name = name;
+  data[index].category = category;
+  data[index].price = Number(price);
+  data[index].quantity = Number(stock);
+  data[index].image = image;
+
 
   localStorage.setItem("data", JSON.stringify(data));
   renderPlants(data);
@@ -244,7 +249,7 @@ export function supprimer(data) {
 //--------------afficher meteo------------
 export async function afficherMeteo(city) {
   const weather = await requestCityWeather(city)
-  document.querySelector('.meteoVille').textContent=`${city}`
+  document.querySelector('.meteoVille').textContent = `${city}`
 
   document.querySelector('.meteo').innerHTML = `<p class="text-[23px]">  La temperature:  ${weather.temperature_2m} c°</p>
 <p>  humidité:   ${weather.relative_humidity_2m} %</p>
