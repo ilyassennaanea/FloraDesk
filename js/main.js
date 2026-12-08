@@ -1,5 +1,5 @@
 import { api } from "./API.js";
-import { renderPlants,getCategories,renderCtegory,showStatistics,setupFilter,supprimer,ajouterPlant,modifierPlant,afficherMeteo,findCity} from "./app.js";
+import { renderPlants,getCategories,renderCtegory,showStatistics,setupFilter,supprimer,ajouterPlant,modifierPlant,afficherMeteo,findCity,favo} from "./app.js";
 import{requestCityWeather} from"./API.js"
 let data = JSON.parse(localStorage.getItem('data'));
 if(!data)
@@ -19,3 +19,4 @@ supprimer(data)
 requestCityWeather("rabat")
 afficherMeteo('rabat')
 findCity()
+favo()

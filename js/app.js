@@ -8,7 +8,7 @@ let valid = true
 
 const regexName = /^[a-zA-Z]{3,10}$/
 const regexPrice = /^\d+(\.\d{1,2})?$/
-const regexStock = /^\d{5}$/;
+// const regexStock = /^\d+{5}$/;
 const regexImage = /^https?:\/\/.+\.(jpg|jpeg|png|gif|webp)$/i;
 let valueSearched = ''
 
@@ -26,6 +26,7 @@ export function renderPlants(plants) {
 <p class="text-sm text-gray-600"> Categorie: ${plant.category}</p>
 
   <div class="mt-3 flex gap-2">
+      <button data-id="${plant.id}" data-action="favorit" class="rounded bg-green-700 px-3 py-1 text-white">favorit</button>
     <button data-id="${plant.id}" data-action="modifier" class="rounded bg-green-700 px-3 py-1 text-white">Modifier</button>
     <button data-id="${plant.id}" data-action="delete" class="rounded bg-red-600 px-3 py-1 text-white">Supprimer</button>
   </div>
@@ -119,7 +120,7 @@ export function ajouterPlant(data) {
       const stockInput = Number(document.querySelector(".classStock").value);
       const image = document.querySelector(".classImage").value.trim();
 
-      if (!regexName.test(name)) {
+      if (!regexName.te+st(name)) {
         document.querySelector('.regexNameError').textContent = 'invalide name';
         valid = false
       }
@@ -164,7 +165,12 @@ export function ajouterPlant(data) {
 }
 
 let plantIdToEdit = null;
-
+   export function favo(){
+    plantsContainer.addEventListener('click',(e)=>{
+            let but = e.target.closest("button[data-action=favorit]")
+         but.classList.toggle('bg-red-600')
+    })
+   }
 export function modifierPlant(data) {
   plantsContainer.addEventListener("click", (e) => {
     const button = e.target.closest('button[data-action="modifier"]');
